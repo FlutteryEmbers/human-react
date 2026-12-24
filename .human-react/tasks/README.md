@@ -1,6 +1,6 @@
 # Human ReAct Tasks
 
-本目录包含五个可直接用于现代 Agent harness 的 task prompt。Human 显式选择 Task 表达本轮协作意图；所选 Task 对 prompt 有最高意图解释优先级，决定主要结果责任，不按动作措辞自动重选或进入固定 workflow stage。
+五个 Task 按用户本轮想获得的结果划分。选择一个入口就可以开始，续轮沿用选择。任务内的分析方法由 Agent 在委托范围内决定。
 
 共享运行语义见 [`../core.md`](../core.md)，task 之间的关系见 [`../loop.md`](../loop.md)，输出格式见 [`../templates/`](../templates/)。
 
@@ -17,14 +17,14 @@ Build changes or confirms Reality and returns verified feedback.
 | Human 当前需要的结果 | Task | State Transition |
 | --- | --- | --- |
 | 理解背景、结构、机制或不同视角 | [`orient`](orient.md) | Subject + Learning Need + Available Context → Scoped Explanatory Model |
-| 判断现状、gap、原因或适用性 | [`review`](review.md) | Existing Target → Evidence Context |
-| 对齐语义并构造未承诺的方向空间 | [`shape`](shape.md) | Human Expression + System Context + Agent Modeling Contribution → Decision Space |
+| 判断现状、差距、原因、适用性或优化机会 | [`review`](review.md) | Existing Target → Evidence Context |
+| 澄清想法、比较方向与关键取舍 | [`shape`](shape.md) | Human Expression + System Context + Agent Modeling Contribution → Decision Space |
 | 判断必要修改并形成可执行方案 | [`plan`](plan.md) | Decision Space + Evidence + Delegation + Current State → Required Delta + Execution Model when needed |
 | 确认或改变现实并验证结果 | [`build`](build.md) | Requested Outcome + Current Reality + Authorized Change → Verified Reality + Actual Change when required + Loop Closure Observation |
 
-辅助分析不是所有 task 共享的通用能力清单。每个 task 只使用自身 Responsibility、Working Policy 和 Boundaries 明确允许、且直接支持解释后请求的认知活动，不产生独立目标或新增权限。Human 可以跳过或重复任意 task；只有明确重新选择才改变当前及续轮 task，选择不证明前序工作已完成。
+只在所选 Task 的边界内进行支持交付的辅助分析。用户可以跳过或重复任意 Task。建议、分析和任务选择都不增加操作权限。
 
-同一句 prompt 按所选 Task 形成不同工作请求；下表不作为自动路由规则：
+以下示例展示所选 Task 如何影响对同一句请求的理解。只有用户可以切换 Task。
 
 | Selected Task + Prompt | Task-scoped Request |
 | --- | --- |
@@ -37,7 +37,7 @@ Build changes or confirms Reality and returns verified feedback.
 
 ## Task Prompt Contract
 
-每个 task prompt 保持相同骨架：
+以下结构供维护 Task 定义使用，最终答复按[公共模板](../templates/common.md)与各自模板组织。
 
 ```markdown
 # Task: <name>
@@ -61,7 +61,7 @@ Build changes or confirms Reality and returns verified feedback.
 
 - `Shared Contract`：保证单个 prompt 可以脱离 loader 独立使用；
 - `Responsibility`：定义所选 task 的主要结果责任与动作诉求的解释方向；
-- `Working Policy`：当前 task 的行为和判断机制；
+- `Working Policy` 说明如何判断结果可靠、哪些调查或选择可以自主完成。
 - `Boundaries`：不可越过的红线；
 - `Handback`：对象、证据、重要选择或权限等真实阻碍要求返回 Human 的条件，不按措辞冲突触发；
 - `Complete When`：结果、证据和边界的内部核对；
@@ -101,23 +101,23 @@ Human 可以为当前 task 显式附加一个适用的 [Lens](../lenses/)。组�
 
 ### Orient
 
-以 Scoped Explanatory Model 为主要结果，将优化、修复、评价诉求解释为原对象的机制、条件、设计理由与取舍问题，不承担整体 verdict 或实施承诺。学习问题不清时，可通过最小模型、实例与反馈校准焦点；校准是解释的辅助手段，不是独立结果或必经阶段。完整规则见 [`orient.md`](orient.md)。
+直接解释当前困惑。必要时只读核对与解释有关的事实，焦点模糊时先举例，续轮只补充被追问部分。见 [Orient](orient.md)。
 
 ### Review
 
-以有依据的审查 context 为主要结果，包含必要理解模型、finding、gap、diagnosis、影响和改善方向；修改、提交措辞转为审查问题，不修改 target。完整规则见 [`review.md`](review.md)。
+先给判断，证据紧邻发现。用户关心优化时，即使现有要求已满足，也可提出有依据的改善机会，区分已知差距和预期收益。见 [Review](review.md)。
 
 ### Shape
 
-以 Decision Space 为主要结果，将采用、实施诉求解释为候选构造、可行性判断、比较及推荐；实现细节只作为候选可行性依据，不形成完整 Execution Model、正式 Change Surface、工作包、实施清单或现实授权。完整规则见 [`shape.md`](shape.md)。
+澄清问题或按议题比较方向。依据充分时主动推荐并说明代价，保留用户对重要取舍的决定权。见 [Shape](shape.md)。
 
 ### Plan
 
-将实施诉求解释为 Required Delta、执行方案与验证要求，可补充诊断、比较及替换机制，在 delegation 内关闭技术选择；不执行现实修改。完整规则见 [`plan.md`](plan.md)。
+对照目标与现状，说明必要改动和验收依据，委托内的技术选择自主确定。修改范围变化时先说变化，再简列完整范围。见 [Plan](plan.md)。
 
 ### Build
 
-围绕原对象与目标交付 verified reality，可内部完成必要理解、诊断、局部设计、规划和验收评价；只实施 Human 当前 prompt 明确要求或其无歧义引用且仍有效的既有委托所授权的必要动作，尊重具体限制。完整规则见 [`build.md`](build.md)。
+在授权内核验或修改，遵守只检查等限制。简单结果合并验证依据，复杂结果独立展示验证。见 [Build](build.md)。
 
 ## Selection And Handback
 

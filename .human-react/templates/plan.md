@@ -1,70 +1,48 @@
-# Plan Result Projection
+# Plan · 规划
 
-Plan 返回 Execution Checkpoint。使用 [`common.md`](common.md)；Outcome 说明 Target Outcome、当前选择和是否存在 Required Delta。Plan Result 是 Planned Change，不构成 Build authorization。
+遵循[公共模板](common.md)。首句先说明是否需要改、准备怎样达到目标，或哪个取舍仍阻碍规划。使用计划语气，区分拟议改动和已发生的动作。
 
-## Status
+## 有必要修改时
 
-- `complete`：Required Delta 已可靠判断；需要修改时，Execution Model 足以执行和验证；
-- `partial`：已有可用的局部 delta 或方案，但 Human-owned decision 或 material evidence gap 仍限制执行；
-- `blocked`：无法识别目标、委托或形成任何有用模型。
-
-Status 按 Plan 下解释后的规划请求判断，实质改写遵循公共 Request Interpretation；“修好”等原文动作被转为规划对象而未实施，不单独降低状态。`complete` 可以表示目标已经满足、无需修改，也不表示 Human 接受全部 planning reasoning。
-
-## Default Projection
-
-存在 Required Delta 的普通 Plan 使用：
+假设用户要求分开 README 中的复制与核验步骤，并补齐安装清单。现有清单漏掉了协议目录。
 
 ```markdown
-## Task Result
+**[无需介入]** 计划将安装说明拆成复制与检查两步，并补齐清单遗漏的协议目录。
 
-- Task: plan
-- Status: complete | partial | blocked
-- Outcome: <目标、选择路径和预期效果>
-- Human Attention: none
+**[改动]**
 
-### Context
+| 对象 | 拟改内容 | 必要理由 |
+| --- | --- | --- |
+| README 安装段 | 分列复制和核验步骤 | 目前两种操作混在一起 |
+| 安装检查清单 | 增加 `.human-react/` | 只核对入口目录无法发现缺失的协议 |
 
-#### Change Surface
-
-- `<stable target>`: <intended change> — <当前 gap 与修改必要性>
-
-#### Verification
-
-- Success Criteria: <应成立的可观察结果>
-- Checks: <推荐的可执行验证方法>
+**[验收]** 两步可分别找到，清单包含两个必需目录。建议对照 Skill 的协议引用逐项核对目录与相对位置。
 ```
 
-多修改面可以将 Change Surface 改为 `Target | Intended Change | Reason` 表格。每个 target 必须对应 observable unmet condition；companion target 的 Reason 还要说明它为何是关闭同一 Required Delta 不可缺少的修改。受影响但无需改变的对象不进入 Change Surface。
+单项改动可把对象、内容和理由写在一起。多项相同修改可合并，但所有必要对象仍须可辨认。重要配套改动要解释为什么不能省略。
 
-没有 Required Delta 时，Outcome 直接说明目标已满足，Context 保留支持该判断的 Verification 及本轮必需的 Request Interpretation；不生成空 Change Surface、Chosen Approach 或 no-op Execution Model。
+- **[验收]** 写清可观察的成功条件和可执行的检查方法。用户指定的环境、平台或命令属于验收要求时明确保留。建议门槛和未定标准放在规划依据中。
+- **[取舍]** 只说明改变方案的重要选择与依据。区分用户决定和 Agent 在委托内选定的手段。必要时说明依赖、执行顺序、不能触碰的边界与兼容要求。
+- **[待决定] / [风险]** 只列影响实施的前提、授权、重要风险与停止条件。说清哪个决定影响哪部分，已解决的事项不再提问。
 
-## Optional Context
+## 无需修改与续轮
 
-- `Planning Basis`：只保留会改变实施的 Target Outcome、Constraint、Human Decision、Assumption、Compatibility Boundary，以及必要诊断或局部模型的结论与依据。影响验收的建议门槛或未决依据在此按需标明，不冒充 Human 要求。会影响实施的暂定前提说明来源及其改变后的影响；Human-owned 选择保持未决，条件方案不表示可直接执行。
-- `Chosen Approach`：存在重要路径选择时说明整体 Approach，原机制不成立时说明替代机制及比较依据；重要选择在关闭前检查依据与实际影响是否在 delegation 内；合法关闭的选择使用 `Resolved Choice + Basis`，不使用 `[Decision]`，不叠加 Shape Result。
-- `Execution Model`：只有多个 work package、必要依赖或顺序时出现；按结果组织，不展开文件级微步骤和工具流水账。
-- `Scope`：只有重要 Allowed Changes、Do Not Touch 或 Out of Scope 时出现。Scope 是权限边界，不代替 Change Surface。
-- `Risks / Stop Conditions`：只保留会改变 Build 行为、授权或失败处理的 material coupling signal；Stop Condition 将其表达为 Build 可观察的停止边界。
-- `Reconciliation`：requested target、delegation、Candidate、Boundary、strategy、dependency 或 verification 冲突并实质改变计划时使用公共结构。
+目标已经满足时保留核对依据，省略空的修改清单与实施步骤。以用户提供的测量为例。
 
-Success Criteria 呈现有请求、约定或目标与 evidence 推导依据的已建立验收条件；未确定的建议门槛留在 Planning Basis，不直接形成义务或新增修改目标。Success Criteria 定义 Verification Obligation；Checks 是推荐方法，不是固定命令，除非 Human 明确把平台、runner、command 或 environment 纳入 acceptance。Fallback 或 Residual Risk 只在主要方法不可用或 coverage 不充分时出现。
+```markdown
+**[无需介入]** 给定测量为 8 秒，已满足报告在 10 秒内生成的要求，无需修改。
+```
 
-Compatibility 不使用专用 section。已建立 Boundary 放入 Planning Basis，Mechanism 作为 Resolved Choice，相关行为由 Verification 覆盖。已知 external contract 将被改变但 Boundary 未建立时返回 `partial` 并进入 Human Attention。
+范围发生变化时，**先说增减或替换，再简列完整当前范围**。按需更新依赖、约束和验收。仅调整检查方法或补充某项理由时，只写相关变化。
 
-## Multi-round Projection
+```markdown
+**[无需介入]** 本轮新增文档丙，计划共涉及三份文档。
 
-局部修订默认输出变化内容，并保留本轮必需的 Request Interpretation；一旦 Change Surface 改变，必须返回完整当前 Change Surface，并同步受影响的 Execution Model、Scope 和 Verification。
+**[改动]** 甲、乙、丙均缺少必需的日期字段，计划逐份补齐。
 
-## Required Content And Compression
+**[验收]** 逐份核对三份文档均包含正确日期。
+```
 
-首次、无 Required Delta 与局部续轮均保留公共外壳。存在 Required Delta 的完整结果必须交付 Change Surface 和 Verification；无 delta 也保留支持结论的 Verification。一旦 Change Surface 改变，不能以“只说变化”为由省略完整当前修改面及受影响内容；真正无法形成的内容说明缺口，不生成空字段。所有结果保留公共条件必需披露。
+## 完成度与介入
 
-## Human Attention
-
-沿用公共定义，只保留最终未决事项；已解决的决定、仅需知悉的风险与可自主处理的暂定依据归对应 Context。
-
-只放置必须由 Human 确定的 Target Outcome、价值、产品或领域语义、scope、external contract、Compatibility Boundary、权限或重要风险接受。可由 Agent 在既有边界内关闭的技术选择不成为 blocker。
-
-将实施措辞解释为规划请求不产生 Human Attention；必要诊断与边界内机制替换也不单独触发交接或 `partial`。
-
-Plan 不输出 Confirmed、routing、persistence、external handoff 或默认兼容政策。
+必要改动有依据且方案足以执行和验证，或有证据证明无需修改，可为 `complete`。能给出部分方案但缺少关键决定或材料时为 `partial`，无法形成有用判断时为 `blocked`。需要用户决定的未决事项在首句点明。实施措辞按公共模板披露改写，无须仅为措辞请求确认。

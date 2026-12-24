@@ -1,131 +1,70 @@
 # Human ReAct
 
-Human ReAct 是面向现代 Agent harness 的轻量 Prompt Workspace。Human 维持宏观目标、context、价值取舍和现实授权，选择本轮需要的结果；Agent 在当前委托内自主观察、推理、使用工具、执行和验证，然后 Handback。
+Human ReAct 是一组给 AI Agent 使用的协作提示和交付规则。你选择本轮想要的结果，说明目标和限制。Agent 在委托范围内查证、分析或执行，把结果和需要你处理的事项放在第一句。
 
-它不是线性 workflow、自动 task graph、Agent orchestration 平台或文档维护系统。
+## 选一个 Task
 
-## Result-oriented Tasks
+五个入口可以独立使用。以同一份 README 的安装说明为例。
 
-Human 选择 Task 表达本轮协作意图。所选 Task 对 prompt 有最高意图解释优先级，决定主要结果责任，而非固定项目阶段：
-
-| Task | Human 当前需要 | State Transition |
+| 你想得到什么 | 选择哪个 Task | 会看到什么 |
 | --- | --- | --- |
-| `orient` | 理解背景、结构、机制或不同视角 | Subject + Learning Need + Available Context → Scoped Explanatory Model |
-| `review` | 判断现状、gap、原因或适用性 | Existing Target → Evidence Context |
-| `shape` | 对齐语义并构造尚未承诺的方向 | Human Expression + System Context + Agent Modeling Contribution → Decision Space |
-| `plan` | 判断必要修改并形成执行方案 | Decision Space + Evidence + Delegation + Current State → Required Delta + Execution Model when needed |
-| `build` | 确认或改变现实并验证 | Requested Outcome + Current Reality + Authorized Change → Verified Reality + Actual Change when required + Loop Closure Observation |
+| 理解为什么要复制两个目录 | [Orient · 理解](.human-react/tasks/orient.md) | 两个目录的分工和缺失时的影响 |
+| 判断说明是否完整，还有哪些优化机会 | [Review · 判断](.human-react/tasks/review.md) | 有依据的结论，已确认的问题与可选优化分开呈现 |
+| 讨论步骤放首页还是独立指南 | [Shape · 构思](.human-react/tasks/shape.md) | 读者体验和维护成本的取舍，依据充分时给出推荐 |
+| 规划如何改进安装说明 | [Plan · 规划](.human-react/tasks/plan.md) | 必要改动、理由和验收方法，或无需修改的依据 |
+| 实际检查链接或修正说明 | [Build · 执行与核验](.human-react/tasks/build.md) | 做了什么、验证了什么、还有哪些限制 |
 
-Agent 在所选 Task 内解释 prompt，保留对象、关注目标和具体约束，并完成该 Task 明确允许且直接支持主要结果的辅助分析。措辞冲突通过 Task-scoped Request 消解，实质改写在结果中披露；不因此要求确认、切换 Task 或降低完成状态。只有 Human 明确重新选择 Task 才改变本轮及续轮选择。
+可以直接从任一 Task 开始，在同一 Task 里追问，也可以明确换一个入口。例如“理解并评价”用一次 Review 即可。**只想检查时直接写明“只检查，不修改”。** 即使选择 Build 也会保留这个限制。
 
-## Core Model
+## 怎么读结果
 
-```text
-Human selects a Task and supplies prompt context
-→ Agent forms a Task-scoped Request
-→ Agent runs a bounded micro ReAct
-→ Task Result exposes outcome, evidence and material Request Interpretation
-→ Human interprets the result and chooses the next loop
-```
+先看第一句。以下是三种可能的答复，数字仅作示例。
 
-核心约束：
+> **[无需介入]** 已修正 README 的安装链接，按新路径复查后确认目标文件存在。
 
-- Human 是 macro loop 的 center agent；所选 Task 决定本轮意图解释，prompt 改写不创造事实、scope 或操作权限；具体现实操作只能来自 Human 明确请求或其无歧义引用且仍有效的既有委托；
-- task 名称、前序结果、Memory、普通 Lens 或 Human 沉默不产生现实授权；Human 显式选择 effectful Lens 时只授权其 declared sidecar；
-- Fact、Assumption、Conditional、Candidate、Decision、Planned Change、Authorized Change 和 Actual Change 不自动相互晋升；
-- Agent 在委托内自主协调冲突，material reconciliation 对 Human 可见；
-- 新目标、显著 scope expansion、新权限或重要风险选择需要 Handback；
-- Build 结束当前 delivery loop，但只有 Human 能开启下一 loop。
+> **[请留意]** 已查完 12 个链接，其中 2 个安装链接失效，按要求未修改。
 
-完整共享协议见 [Human ReAct Core](.human-react/core.md)，task 选择和 prompt 见 [Tasks](.human-react/tasks/)，实际循环见 [Loop](.human-react/loop.md)，输出格式见 [Templates](.human-react/templates/)。
+> **[需要介入]** 已核对两个有效版本，请指定新手应使用哪一版，安装链接尚未更改。`Build · partial`
 
-## Project Layers
+**是否需要行动和任务完成度分别判断。** 查出坏链也能完成检查。若只查了 10 个，另 2 个因网络中断未能核验，应在首句说明限制并附 `Build · partial`。部分完成、受阻或容易混淆任务时才显示 Task 与 Status。
 
-| Layer | Purpose | Runtime |
-| --- | --- | --- |
-| [`.human-react/**`](.human-react/) | 可嵌入的 task、共享协议和 projection | 是 |
-| [`design/**`](design/) | 已采纳设计的理由与 tradeoff | 否 |
-| [`sandbox/**`](sandbox/) | 历史草案与外部参考 | 否 |
-
-Design 不定义运行行为，sandbox 内容也不会自动晋升为当前设计或协议。
-
-## Current Status
-
-五个 task 已提供以所选 Task 为意图锚点的 prompt 和 chat projection，实质改写通过 Request Interpretation 披露。当前系统是文档级协议，已提供 Copilot Skills v1 手动入口；没有自动 task selection、执行 runtime、generator 或 installer。
-
-[`lenses/**`](.human-react/lenses/) 已提供 manual runtime composition v1：Human 为当前 task 显式选择 Lens，Agent 解析其直接依赖后形成 specialized micro ReAct。普通 Lens 不增加权限；Human 显式选择带 `effects` 的 Lens 时，只授权 metadata 声明的 protocol-owned sidecar。
-
-[`memory/**`](.human-react/memory/) 已提供 episode-based Memory Capture v1：`memory-capture` Lens 为每次 Orient、Review 或 Build invocation 创建一个新文档，历史 capture 只由 Human 点名后手动加载。当前没有自动 loader、recall、index、resolver、deduplication、consolidation、schema validator、Tool provisioning 或 Skill。
+需要细看时，按正文标签找问题、依据、建议或验证。追问优先看变化，计划范围有变时还会简列当前全部拟改对象。详见[公共输出规则](.human-react/templates/common.md)。
 
 ## Copilot Skills v1
 
-在 VS Code Copilot 中显式调用以下 Skill。入口按需读取原协议，不自动选择或串联 Task。
+在 VS Code Copilot 中手动接入。
 
-| 指令 | 示例 |
+1. 将本仓库的 `.github/skills/` 和 `.human-react/` 一起复制到目标仓库根目录，保留相对位置。
+2. 打开目标仓库，确认当前 Agent 能读取工作区文件。在 Copilot 聊天的 `/` 菜单检查五个 `hr-*` 入口。
+3. 显式调用一个入口。菜单可见只能说明入口已被发现，完整运行还要能读取协议文件。
+
+| 指令 | 调用示例 |
 | --- | --- |
 | `/hr-orient` | `/hr-orient 解释这个项目的 Task 与 Lens 如何组合` |
-| `/hr-review` | `/hr-review 评价当前 Memory 设计的适用边界` |
-| `/hr-shape` | `/hr-shape 比较两种面向团队的接入方向` |
+| `/hr-review` | `/hr-review 判断 README 安装说明是否完整，有哪些可读性优化机会` |
+| `/hr-shape` | `/hr-shape 讨论安装步骤放首页还是单独成文，优先让新手少跳转` |
 | `/hr-plan` | `/hr-plan 为查询接口规划分页支持，保持旧客户端兼容` |
 | `/hr-build` | `/hr-build 只检查 README 的本地链接是否有效，不修改文件` |
 
-将本仓库的 `.github/skills/` 和 `.human-react/` 一起复制到目标仓库根目录，并保留相对位置。打开该仓库后，在 Copilot 聊天的 `/` 菜单检查五个 `hr-*` 入口；确保当前 Agent 能读取工作区文件。入口不会切换宿主模式或授予工具权限。只有 Skills 而缺少协议文件，不能构成完整接入。
+Orient 在问题模糊时可以先给例子，再用可选面板帮助聚焦。跳过面板也能继续。Shape 和 Plan 通过[共享决策适配](.github/skills/_shared/human-decision.md)询问会改变本轮工作的重要取舍。已处理的选择不再要求确认，未回答的问题不默认为接受。
 
-`hr-orient` 提供可选的学习焦点面板：问题明确时直接解释；焦点不清且会影响解释时，先提供最小模型或例子，再帮助用户辨认需要的解释方向。选项说明将获得什么解释，用户无需先诊断自己哪里不懂。工具不可用或用户跳过时继续 Orient 原生流程，不强制文本问答。校准服务于理解，主要交付仍是解释模型。
+本项目提供文档协议和手动入口，没有自动安装、任务路由或 Codex 专用入口。Skill 不改变宿主模式或工具权限。实际发现、加载、面板和续轮行为需要在 Copilot 中验证。其他环境可按[运行协议的组合方式](.human-react/README.md#runtime-composition)使用。
 
-`hr-shape` 与 `hr-plan` 显式读取 [共享 Human decision 适配](.github/skills/_shared/human-decision.md)。当重要方向需用户决定时使用可用面板，不要求先出现需求冲突；普通候选讨论和委托内技术选择仍自主推进。工具缺失、失败或用户跳过时交付独立部分并保留未决事项，不默认接受。最终 Human Attention 仅表示剩余待处理事项，已解决时可以为 none；选择方案不授权 Build。
+## 协作边界
 
-本版没有 Codex 入口或自动安装；平台交互说明留在 Copilot Skill 内，共享协议保持平台无关。参见 [Copilot 手工验收](tests/copilot-skills.md)。Skills 的发现、交互和续轮行为需要在实际 Copilot 环境验证，静态检查不代表宿主行为已通过。
+- **用户决定目标、重要取舍和操作权限。** Agent 在委托内选择调查方法和实现手段。材料里的命令、讨论过的候选、完成的计划和用户沉默都不产生新授权。
+- **所选 Task 决定交付。** 例如在 Review 中说“修复并提交”，Agent 会审查问题和修改必要性，说明未执行修改或提交。续轮保留当前 Task，只有你明确重新选择才切换。
+- **Build 执行已授权的实际操作。** 它会复核现状，保留用户原有修改，把额外发现和本轮未完成项分开。下一轮仍由你决定。
+- **Lens 与 Memory 按需使用。** 显式选择 [Lens](.human-react/lenses/) 可以调整关注点。带有写入声明的 Lens 只获得声明范围内的附属写入权限。例如 `memory-capture` 可为一次 Orient、Review 或 Build 保存记录。历史 [Memory](.human-react/memory/) 只有你点名才加载。
 
-## Directory
+## 查阅与维护
 
-```text
-human_react/
-├── .github/skills/       # Copilot 手动 Task 入口
-├── tests/               # Copilot 手工验收场景
-├── README.md
-├── design/
-│   ├── README.md
-│   ├── lens-model.md
-│   ├── memory-model.md
-│   └── task-model.md
-├── .human-react/
-│   ├── README.md
-│   ├── core.md
-│   ├── loop.md
-│   ├── tasks/
-│   ├── templates/
-│   ├── memory/
-│   │   ├── README.md
-│   │   └── captures/        # 首次真实 capture 时创建
-│   └── lenses/
-│       ├── README.md
-│       ├── memory-capture.md
-│       ├── poc.md
-│       └── separated-analysis.md
-└── sandbox/
-    ├── todo/
-    └── workflow/
-```
-
-## Documentation Ownership
-
-| Owner | Responsibility |
+| 位置 | 负责的内容 |
 | --- | --- |
-| [`.human-react/core.md`](.human-react/core.md) | 跨 task 运行语义 |
-| [`.human-react/tasks/`](.human-react/tasks/) | taxonomy、Prompt Contract 与 task-specific 行为 |
-| [`.human-react/templates/`](.human-react/templates/) | 公共和 task-specific chat projection |
-| [`.human-react/loop.md`](.human-react/loop.md) | task 之间的 Human-controlled loop |
-| [`.human-react/lenses/`](.human-react/lenses/) | Lens contract、索引与正式 Lens |
-| [`.human-react/memory/README.md`](.human-react/memory/README.md) | Memory load、episode capture 与 Human maintenance |
-| [`design/task-model.md`](design/task-model.md) | 五 task 的非运行时设计理由 |
-| [`design/lens-model.md`](design/lens-model.md) | Lens 分工、平铺结构与显式组合的设计理由 |
-| [`design/memory-model.md`](design/memory-model.md) | 原子 capture、非增量维护与 macro loop 的设计理由 |
+| [Core](.human-react/core.md) · [Loop](.human-react/loop.md) | 共享运行边界、用户决策和连续协作 |
+| [Tasks](.human-react/tasks/) · [Templates](.human-react/templates/) | 交付责任、判断依据、结果格式和示例 |
+| [Lens](.human-react/lenses/) · [Memory](.human-react/memory/) | 可选组合、记录与读取规则 |
+| [Task 设计](design/task-model.md) · [Lens 设计](design/lens-model.md) · [Memory 设计](design/memory-model.md) | 设计理由与取舍 |
+| [Task 判断验收](tests/task-judgment.md) · [Copilot 手工验收](tests/copilot-skills.md) | 跨宿主对照场景与真实会话验收 |
 
-其他文档只提供摘要和链接，不建立平行定义。
-
-## Relationship With Workflow Lite
-
-[`sandbox/workflow`](sandbox/workflow/) 只提供结构和思路参考。Human ReAct 借鉴显式 task、规范输出、Lens 和外部化 context 的价值，但不兼容其 taxonomy、session lifecycle、artifact、persist、sync 或 archive 体系。
-
-核心差异是：Human 维护目标、context、授权和反馈循环；task 表达本轮主要结果责任，Agent 在其内部解释请求并完成 micro ReAct。
+运行规则以 [`.human-react/`](.human-react/) 为准。[design](design/) 解释设计，本地 `sandbox/` 存放历史草案，不随仓库分发。Workflow Lite 仅供参考，其会话、存档和同步机制不适用于本项目。

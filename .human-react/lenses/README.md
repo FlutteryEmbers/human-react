@@ -121,6 +121,7 @@ v1 只正式使用 `create_documents` effect，不建立通用 effect executor �
 | Lens | Type | Applies To | Purpose |
 | --- | --- | --- | --- |
 | [`separated-analysis`](separated-analysis.md) | `perspective` | Orient, Review, Shape | 分离观察、推断、条件延展与猜想 |
+| [`diagnostic-grounding`](diagnostic-grounding.md) | `perspective` | Review | 核对因果诊断的差异、机制与路径范围 |
 | [`poc`](poc.md) | `posture` | Review, Shape, Plan, Build | 以明确 Demo Contract 收敛 required-now delivery |
 | [`memory-capture`](memory-capture.md) | `perspective` | Orient, Review, Build | 为当前 episode 创建并填充一个稳定 Memory capture |
 

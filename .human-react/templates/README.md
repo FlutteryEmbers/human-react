@@ -1,15 +1,17 @@
 # Chat Projection Templates
 
-本目录把 task semantic result 组织为 Human-readable conversation checkpoint。Template 不定义 task procedure、权限、持久状态或自动路由；Human 显式选择 effectful Lens 后，只在现有 `Context` 中投影 declared sidecar receipt。
+这里定义用户怎样阅读一轮结果。首句回答问题并提示是否需要介入，正文用标签定位重点，证据紧邻对应判断。Task 定义交付责任与边界，模板不改变权限或自动切换 Task。
 
-## Files
+## 文件索引
 
-- [`common.md`](common.md)：公共头部、Status、Request Interpretation、共享标签、Reconciliation 和压缩规则；
-- [`orient.md`](orient.md)：Scoped Explanatory Model；
-- [`review.md`](review.md)：Finding、Evidence、Gap 与 Diagnosis；
-- [`shape.md`](shape.md)：按议题组织的 Decision Space 或 Model Delta；
-- [`plan.md`](plan.md)：Required Delta、Change Surface 与 Verification；
-- [`build.md`](build.md)：Actual Changes、Verification 与 Loop Closure。
+| 模板 | 阅读重点 |
+| --- | --- |
+| [公共规则](common.md) | 首句、介入提示、完成度和必要披露 |
+| [Orient](orient.md) | 解释、依据与适用边界 |
+| [Review](review.md) | 判断、证据、问题与可选优化 |
+| [Shape](shape.md) | 议题、候选关系、推荐和用户决定 |
+| [Plan](plan.md) | 修改必要性、当前范围与验收 |
+| [Build](build.md) | 实际结果、验证范围与剩余问题 |
 
 ## Composition
 
@@ -20,16 +22,13 @@ tasks/<task>.md
 → Complete Task Contract
 ```
 
-Task prompt 定义所选 task 内的行为，Common 定义共享输出和实质改写披露，task-specific template 组织主要结果与必要辅助内容。Template 不自行重选 task，也不扩大具体操作授权。
+按所选 Task 搭配公共模板和一份专用模板。用户在一个 Task 内追问时沿用同一组合。
 
-## Design Boundary
+## 阅读与验收
 
-- 使用 progressive disclosure；没有条件必需内容或其他必要补充信息时可省略 Context，发生实质改写时必须保留 Request Interpretation；
-- 一份所选 Task Result 按解释后的请求判断完成度；未执行的原文动作在改写边界说明，不自动变成待办或降低状态；
-- 每项 material information 只有一个主要归属，不跨 section 重复展开；
-- 公共模板区分始终必需、条件必需与自由表达；默认示例不是完整字段清单，续轮和最短输出仍保留公共外壳与条件必需内容；
-- 当前状态已满足目标时，不生成空 Change Surface、Execution Model、Actual Changes 或 no-op packet；
-- internal Gate、Reflection、工具流水账和自动 next-task 不进入 projection；
-- 没有 schema、generator、loader、自动持久化或 external handoff；declared Lens effect 由对应 Lens contract 定义，不由 template 创建。
+- 先看首句。用户应能判断结果、重要限制以及自己是否需要行动。完成度单独判断，字段显示规则见 [common.md](common.md)。
+- 再看正文。只在需要时展开标签、表格和证据，每项依据有一个主要位置。示例展示可能的表达，字段、标签和段落不要求全部出现。
+- 追问优先回答变化。保留引用、本轮必要验证、改写说明、重要偏差和已声明的 Lens 回执。计划范围有变时简列完整范围。
+- 省去空章节、工具流水账和自动下一步。没有必要修改时交代判断依据，不制造计划或改动。
 
-共享运行语义见 [Core](../core.md)，task 体系见 [Tasks](../tasks/README.md)。
+共享运行语义见 [Core](../core.md)，五个 Task 的职责见 [Tasks](../tasks/)。

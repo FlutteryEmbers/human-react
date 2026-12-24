@@ -1,6 +1,6 @@
 # Human ReAct Loops
 
-Human ReAct 不是自动执行的 `review → shape → plan → build` 流水线。Human 解释每轮结果并选择下一次委托；Agent 只在当前 task 内运行 micro ReAct。
+Human 选择这一轮需要的结果，Agent 在委托内自主工作，交还结果后由 Human 决定是否继续。五个 Task 可以独立调用、重复或跳过。
 
 Task 行为见 [Tasks](tasks/)，共享边界见 [Core](core.md)，本文件只描述 task 之间的关系和反馈尺度。
 
@@ -17,9 +17,9 @@ flowchart LR
 
     H -->|"需要理解"| O
     H -->|"需要判断"| R
-    H -->|"需要建模"| S
+    H -->|"需要澄清或比较方向"| S
     H -->|"需要执行方案"| P
-    H -->|"授权现实干预"| B
+    H -->|"需要执行或核验"| B
     O --> H
     R --> H
     S --> H
@@ -107,17 +107,17 @@ Plan baseline
 
 首次形成工作理解、重要信息出现或重要方向收敛前，按 Core 进行有界框架检查。依据充分时自主继续；不涉及重要承诺的暂定理解在所属 Context 披露；影响目标、验收、scope 或重要承诺的未决选择先请求 Human 决定，独立部分继续。没有实质发现时不增加输出，不自动开启其他 task。
 
-Human 回答后只更新对应范围的决定；没有回答不等于接受。已关闭事项进入模型或规划依据，Human Attention 只列最终剩余事项，不以是否弹窗或字段是否非空衡量协作质量。
+回答只解决其覆盖的决定，沉默不代表接受。首句按[公共模板](templates/common.md)概括实际结果与仍需用户处理的事项。已解决的决定归入对应议题或规划依据，不重复请求确认。判断本轮交付是否完成时，单独核对目标、证据和限制。
 
 ## Same-task Convergence
 
 ### Orient
 
-Follow-up 默认补充或修正被追问的 explanatory model；只有总结或 material conflict 才重建整体模型。
+默认只补充或修正被追问的部分。用户要求总结、旧解释与新证据冲突或局部回答会误导时，再整合说明。
 
 ### Review
 
-新 evidence 可以修正 finding、gap 或 diagnosis。多 finding 使用稳定编号，续轮新增 finding 追加编号，既有编号不重排。Review 通过证据边界收敛，不通过强制形成唯一结论收敛。
+新证据可以修正发现和归因。多项发现按影响排序，保留原编号，新项追加编号。用户关注优化时，分开呈现有证据的问题与可能的改善机会，未验证的收益仍标明依据边界。
 
 ### Shape
 
@@ -128,15 +128,15 @@ Current Take + Decision Space
 = Model Delta
 ```
 
-短轮在公共结果外壳内返回按议题组织的 Model Delta，保留稳定引用和本轮条件必需内容；议题拆分或合并说明对应关系。只有需要 consolidated view 时重建完整 Decision Space。
+续轮按议题说明变化，保留原有引用，拆分或合并时说明对应关系。偏好或证据变化后同步修正比较和推荐，避免重复完整方案。用户明确接受的部分才成为决定。
 
 ### Plan
 
-新 execution context 可以修订 Required Delta、Change Surface 或 Verification。Change Surface 一旦变化，返回完整当前修改面；这仍不产生 Build authorization。
+修改范围变化时先说增减或替换，再简列完整的当前修改范围（Change Surface），同步受影响的实施顺序、边界和验收条件。仅调整验证方法时只说明变化。计划不产生 Build 授权。
 
 ### Build
 
-Build 在一个 semantic intervention 后观察和验证，再决定继续、调查或 Handback。它不会自动进入 Review，也不会根据 Remaining Gap 启动下一 loop。
+Build 对每个可独立验证的改动检查实际效果，再决定继续、调查或交还用户。简单结果合并验证依据，复杂结果单列验证。区分本轮未完成项与范围外发现，不自动启动 Review 或下一轮。
 
 ## Macro ReAct Mapping
 

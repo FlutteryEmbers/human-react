@@ -1,54 +1,29 @@
-# Orient Result Projection
+# Orient · 理解
 
-Orient 返回面向 Human understanding 的 Scoped Explanatory Model。使用 [`common.md`](common.md)；Outcome 直接回答 Learning Question，不以过程描述代替解释。
+沿用[公共模板](common.md)。首句直接解释用户问的概念、关系或原因。能讲清楚就停，无需重复题目、学习方向或检索过程。
 
-## Status
-
-- `complete`：已形成最小充分、有边界的解释，且显式 Lens 的 declared effect 已按需完成；
-- `partial`：已有有用解释，但 material context、evidence、Human meaning 或 declared effect 仍不完整；
-- `blocked`：无法识别 Subject / Learning Question，且不能形成任何有用解释。
-
-Status 按 Orient 解释后的理解请求及公共 Request Interpretation 规则判断；原文评价或修复动作被转为理解对象，不单独降低状态。`complete` 依据解释交付，不表示已验证 Human 掌握，不要求理解确认，也不表示 Subject 已被穷尽或解释不可修正。仅澄清问题不算完成。
-
-## Default Projection
-
-普通 Orient 只使用：
+## 一句话能解释时
 
 ```markdown
-## Task Result
-
-- Task: orient
-- Status: complete | partial | blocked
-- Outcome: <对 Learning Question 的直接回答>
-- Human Attention: none
-
-### Context
-
-#### Understanding Model
-
-<形成理解所需的结构、机制或关系>
+**[无需介入]** `.github/skills/` 提供调用入口，`.human-react/` 存放入口运行时需要读取的协议，两者需保持相对位置。
 ```
 
-如果 Outcome 已足以回答简单问题且没有实质改写，可以省略 Context。Understanding Model 可包含设计理由、适用条件、取舍和局限，区分有来源的理由与 Agent 推测；按理解顺序组织，不按检索顺序，也不把详细等同于穷尽。
+## 需要说明证据边界时
 
-## Optional Context
+假设用户追问为什么能看到入口却读不到规则。只读检查发现目标仓库缺少协议目录，用户要理解这一现象，未要求证明那次会话的唯一根因。
 
-- `Learning Focus`：Subject、Question 或 Intended Understanding 容易漂移，或焦点经过实质校准且影响结果理解时使用。简短说明当前问题与解释范围，区分 Human 明确需求与 Agent 暂定假设；不重复明确请求，不输出问答流水账、分类评分或用户能力标签。
-- `Relevant Background`：只保留直接改善当前解释的知识，并简短说明 relevance。
-- `Alternative Perspectives`：只有 materially different 视角能改变 Human 看见的结构或边界时使用，通常不超过 2 项；说明它揭示什么以及不能据此建立什么。
-- `Understanding Boundary`：target-specific Fact、General Model、Interpretation 和 Unknown 可能被混淆时使用，空项省略。
-- `Reconciliation`：通用模型、Human assertion、documentation 与 target evidence 的冲突实质改变解释时使用公共结构；routine terminology normalization 省略。
+```markdown
+**[请留意]** 入口可以被发现，但这个仓库缺少 `.human-react/`，无法按入口声明的路径读取协议。
 
-同一 conversation 中的 follow-up 默认只补充或修正被追问部分。Human 要求总结、旧解释 material conflict，或局部回答会造成整体误解时才重建 consolidated model。
+- **[机制]** 发现 Skill 和运行时读取协议发生在不同环节。
+- **[依据]** `.github/skills/hr-review/SKILL.md` 引用了仓库根目录下的 `.human-react/core.md`，当前目录树中没有这个文件。
+- **[边界]** 缺少当次会话记录，无法排除还有其他读取错误。
+```
 
-## Required Content And Compression
+标签可按需选取。只在解释方向容易混淆或发生重要修正时，简要说明当前焦点（Learning Focus）及暂定假设。推测的设计理由、条件和未知紧邻对应解释。用户追问某个文件时，直接补充它的作用和缺失的影响。
 
-首次及续轮均保留公共外壳。Understanding Model 只在 Outcome 不足以解释时展开；省略 Context 必须同时满足没有任何公共条件必需内容。实质改写、影响判断的 reconciliation 或 declared effect receipt 不因短回答省略。
+## 完成度与介入
 
-## Human Attention
-
-沿用公共定义，只保留最终未决事项；已解决的决定、仅需知悉的风险与可自主处理的暂定依据归对应 Context。
-
-只放置 Human 必须明确的 Subject、meaning、intended use 或 materially different learning direction。能由当前 context 或只读检查消除的未知不成为 Human blocker。Human 说不清困惑或未反馈本身不成为 blocker；有依据的焦点假设按需放入 Learning Focus，不机械转为 Human Attention。
-
-Orient 交付理解模型和必要的改写披露；原文中的评价、优化或修复诉求转为相关机制、条件和取舍的说明，不自行形成整体 verdict、候选 Decision Space、Execution Model、Change Surface、现实修改建议包或实施承诺。Reading list、检索流水账、持久化建议与自动 next-task 不进入结果。
+- 解释已经充分即可 `complete`，无须确认用户掌握。无法确认的细节若不影响所问内容，只说明适用边界。
+- 关键依据不足以回答所问的部分为 `partial`。完全无法识别对象且没有可用解释时为 `blocked`。
+- 仅在确需用户提供对象、关键材料或明确方向时请求介入。面板不可用或用户没有反馈时，能解释的部分照常交付。实质改写、冲突与 Lens 回执按公共模板保留。

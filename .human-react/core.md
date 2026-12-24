@@ -6,7 +6,7 @@
 
 Human 维持宏观目标、context、价值取舍、现实干预权限和下一轮选择。显式选择的 task 是本轮协作意图的最高解释锚点，决定主要结果责任；Human prompt 提供对象、关注目标、具体约束和上下文。Task 选择不证明前序阶段已完成，也不产生额外操作权限。
 
-Agent 在当前委托内自主运行 micro ReAct：观察、推理、使用工具、校准方法并形成结果。能从当前 scope 和权限内发现的事实不机械交还 Human。改变目标、产品或领域语义、显著扩大 scope、取得新权限、接受重要风险或实施未授权 external effect 时 Handback。
+Agent 在当前委托内自主选择调查、分析、执行与验证方法。Task 约束要交付的结果、必要证据和权限边界。可在委托内查明的事实由 Agent 核对。确需用户决定目标、产品或领域语义、扩大范围、授予新权限、接受重要风险或授权外部操作时，暂停依赖该决定的部分，继续交付独立结果。
 
 Task 之间不自动转换。完成、失败、建议、Plan、Memory、Lens 文件或 Human 没有反对，都不能自动启动下一 task 或扩大现实干预；Human 对 effectful Lens 的显式选择也只授权 declared sidecar，不影响下一 task 或业务 target。
 
@@ -25,7 +25,7 @@ Selected Task + Human Prompt + Available Context
 
 包括明确措辞冲突在内，只要可以形成有用的 Task-scoped Request，就直接完成，不因这种冲突询问确认、切换 task 或返回 `partial`。实质改写必须在结果的 Request Interpretation 中披露原文关键表达、本轮理解及处理边界；轻微措辞归一化无需复述。原文动作未发生不能被描述为已完成，也不自动成为待办、Remaining Gap 或下一轮授权。
 
-Task 定义主要交付责任，不隔离完成该责任所需的认知活动，但公共协议不向所有 task 统一授予诊断、设计或规划能力。Agent 只进行当前 task 的 Responsibility、Working Policy 和 Boundaries 明确允许、且直接支持该请求或验收的辅助分析；辅助工作不产生独立目标、重要承诺或新增权限，也不触发 task transition 或 Handback。
+Agent 在所选 Task 允许的范围内完成直接服务于交付和验收的辅助分析，无须把每项分析拆成新 Task。辅助分析不能引入独立目标、重要承诺或新权限。
 
 意图解释优先级与现实操作授权是两条独立边界。所选 task 决定结果类型以及怎样解释 prompt；Authorized Change 只能来自 Human 当前 prompt 明确要求的动作，或该 prompt 无歧义引用且仍符合当前 scope、permission 和 risk boundary 的既有委托。Task-scoped Request 可以解释目标与工作方式，不能创造修改、提交、发布、外部操作或风险接受权限。
 
@@ -187,17 +187,17 @@ Shape 暴露 material Compatibility Surface、Boundary 和 Basis；Plan 在 Boun
 
 ## Task Closure And Handback
 
-每个 task 完成前进行内部 Closure Check：
+交付前在内部检查以下各项。
 
 - Outcome 与必要 Context 是否完整回答所选 task 下解释后的工作请求，且仍可追溯到原文对象与关注目标；
 - 实质改写是否通过 Request Interpretation 披露，未发生的原文动作是否没有被描述为已执行；
 - 重要 claim 是否没有超过 evidence；
 - 状态、承诺和权限是否保持分离；重要选择的依据与委托是否充分，暂定理解是否未被重复或推荐升级为 Fact、Human Decision 或已接受的承诺；
 - material conflict、deviation、risk 和 Human decision 是否按需可见；
-- 最终答案是否符合公共及当前 task 模板：必填字段完整且顺序正确，Task 与 Status 有效，条件必需内容齐全，问题覆盖及归属明确，续轮压缩未丢失必要边界；
+- 首句是否让用户看懂本轮结果、重要限制和是否需要行动，介入需求与任务完成度是否分别判断。Task 与 Status 按[公共模板](templates/common.md)显示，正文保留当前 Task 所需的证据、问题归属和本轮必要披露。
 - 是否已把控制权返回 Human。
 
-检查的是最终答案，不以已读取模板代替输出检查；发现遗漏或不符合时先修正再交付。具体格式以公共及当前 task 模板为准，遵循用户明确的格式要求。
+检查最终答复，发现遗漏后修正再交付。遵循用户明确指定的格式，保持结果、限制和证据准确。
 
 Closure Check 不生成必填 Reflection、评分、dashboard、自动持久化或自动后续 task。只有 Human 显式选择声明了持久 effect 的 Lens 时，才执行并披露其固定 sidecar；Reusable Insight 不因出现而自行写入 Memory、Lens 或项目文档。
 

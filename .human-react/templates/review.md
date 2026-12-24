@@ -1,75 +1,32 @@
-# Review Result Projection
+# Review · 判断
 
-Review 返回面向 Human 的 Evidence Checkpoint。使用 [`common.md`](common.md)；Outcome 默认表达 evidence-backed answer；问题本身是条件问题时使用显式条件结论。评价依据尚未确定且会改变结论时，Outcome 可直接说明无法给出单一结论及其原因，条件分支放入 Conditional Analysis，不伪造确定 verdict。
+遵循[公共模板](common.md)。首句先给判断及最重要的影响。若用途或证据会改变结论，直接说出限制。多项发现按影响排列，每项先写一句能独立阅读的标题，再紧邻列出必要证据和关键取舍。
 
-## Status
+## 问题与优化
 
-- `complete`：问题已回答或不可判定的证据边界已可靠建立，且显式 Lens 的 declared effect 已按需完成；
-- `partial`：已有有用 finding，但核心问题或 declared effect 仍未关闭；
-- `blocked`：无法识别或访问 target，或缺少 Human 必须提供的 baseline、decision 或权限，且不能形成任何有用判断。
-
-Status 评价 Review 下解释后的审查请求，不评价 target；实质改写遵循公共 Request Interpretation。完整证明 target 不合格或存在 `[Blocking]` finding 时仍可为 `complete`；原文修改、提交动作被转为审查对象而未执行，不单独降低状态。
-
-## Default Projection
-
-普通 Review 使用一个或多个“判断与 evidence 紧邻”的 finding：
+假设已核对目标仓库的五个入口，发现协议目录缺失。用户也希望改进现有安装说明的可读性。
 
 ```markdown
-## Task Result
+**[请留意]** 当前仓库缺少协议目录，五个入口都无法完整运行，审查已完成。
 
-- Task: review
-- Status: complete | partial | blocked
-- Outcome: <对 review question 的直接回答>
-- Human Attention: none
+**F1 [Blocking] 五个 Task 都缺少必读的协议文件**
 
-### Context
+- **[依据]** 五份入口都要求读取 `.human-react/core.md`，目标仓库没有 `.human-react/`。
+- **[改善]** 按安装说明补齐协议目录并保留相对位置。尚未查明目录缺失的原因。
 
-- [<classification when useful>] <finding>
-  - [Evidence] <可观察依据>
-  - [Gap] <expected 与 actual 的差异；适用时>
-  - [Diagnosis] <有因果证据时>
-  - Repair Direction: <已有 gap 且确有帮助时>
+**[优化]** README 已说明两个必需目录。可将复制与检查分成两步，方便逐项核对。没有用户数据证明这样会降低安装失败率。
 ```
 
-判断依据需要说明时紧邻对应结论，区分明确标准、目标推导与 Agent 暂定建议，不新增必填评价表。
+单个问题可以直接回答。多项内容可用 [问题] 或影响等级标出已证实的发现，把 [优化] 留给可选机会。普通核对无需附加优化项。可选机会不计入问题分级或阻断数。依据来自用户给定的材料时说明来源。
 
-简单事实或单一 diagnosis 不要求 classification。Gap、Diagnosis 和 Repair Direction 默认放在对应 finding 下；只有它们跨多个 finding 才单独组织，不能复制原 finding。
+## 如何组织发现
 
-必要的整体理解模型与机制解释可在同一 Context 中先行说明，再展开 finding；“理解并评价”不拆 task。将“修复并提交”解释为审查请求时，按公共 Request Interpretation 披露未执行动作，不列为待审批或自动 Remaining Gap。
+- 多项发现使用 `F1`、`F2` 等稳定编号。续轮只更新变化，新增项追加编号。排序改变不重排编号，合并、拆分或撤回时交代对应关系，不复用退役编号。
+- 按需使用 `[Blocking]`（明确阻止哪种用途）、`[Material]`（仍可用但有实质风险或返工）、`[Minor]`（轻微不便）、`[Validated]`（核对的重要方面已满足）。分级表达影响，不能代表证据强度。
+- 证据说明看到了什么。差距（Gap）对照预期和现状。原因（Diagnosis）只在因果证据充分时成立，否则标为假说。修复方向说明能弥补哪个差距。共同依据只写一次。
+- 仅在用户问能否用于特定场景时给出 Use Verdict，可融入首句。有阻断时为 `blocked`，仅有实质风险而未阻断时为 `usable-with-caveats`，只存在轻微问题或已满足时为 `usable`，无法判定时为 `undetermined`。明确它评价的用途，避免与 Review 自身的 Status 混淆。
+- 条件分析写清前提、对应后果和不能据此确定的事。只保留影响结论的替代解释、证据冲突、未检查范围和有价值的后续核对方向。
 
-## Finding References And Follow-up
+## 完成度与介入
 
-多 finding 使用 `F1`、`F2` 等稳定编号，例如 `- F1 [Material] <finding>`；单 finding 且无需引用时可以省略。每项 finding 的 Evidence 及适用的 Gap、Diagnosis、Repair Direction 保持相邻，不因编号而拆散。
-
-续轮保留原编号，新 finding 追加编号；不重新编号或将已有编号改指其他问题。finding 合并、拆分或撤回时说明对应关系，不复用退役编号。编号仅用于对话引用，不创建持久状态。
-
-短续轮仅展开变化，但保留公共外壳、本轮 evidence 与条件必需披露。Classification 可选；使用 Blocking 时必须说明 Blocks，重要判断必须有可追溯 evidence，不能将 Optional Context 理解为允许省略已触发的披露义务。
-
-## Finding Semantics
-
-- `[Blocking]`：有 evidence 证明 finding 阻止明确 intended use，并紧邻说明 `Blocks`；
-- `[Material]`：当前用途仍可继续，但会造成实质风险、歧义、漂移或返工；
-- `[Minor]`：影响表达、清晰度或便利性；
-- `[Validated]`：已检查的重要方面没有实质 gap；
-- `[Diagnosis]`：有 evidence 支持的原因判断。
-
-Classification 只用于 evidence-backed finding，表达 disposition，不表达确定度，也不替代 Gap、Diagnosis 或 `[Risk]`。空等级、完整 pass checklist 和独立 Blocking/Non-blocking dashboard 都省略。
-
-## Optional Context
-
-- `Use Verdict`：只在问题询问 intended-use fitness 时放在 Context 开头：存在 Blocking 为 `blocked`；只有 Material 为 `usable-with-caveats`；只有 Minor/Validated 或无实质问题为 `usable`；证据不足为 `undetermined`。Outcome 说明实质原因，不重复列表。
-- `Target / Question`：target 复杂、多问题、歧义或 `partial / blocked` 时使用。
-- `Reconciliation`：evidence 冲突实质改变 finding、Diagnosis、Use Verdict 或 evidence boundary 时使用公共结构。
-- `Conditional Analysis`：仅在方向性 premise 有信息价值时列出 `Premise / If accepted / Not established`；包括评价标准变化会改变结论的情形。假设标准下的结果不成为已成立的 finding、Gap、Diagnosis 或 Use Verdict；已观察事实仍可独立呈现。
-- `Uncertainty`：只保留会改变结论、范围或下一轮选择的未检查范围、替代解释和 evidence 上限。
-- `Follow-up Options`：只有后续方向能显著降低关键不确定性时使用，通常不超过 2 项；`Possible task` 仅在映射明确时出现。
-
-Repair Direction 对应 evidence-backed gap，说明影响、改善方向及其为何有助于关闭问题，展开程度与本轮审查相称。目标属性已经成立时使用 `[Validated]` 或 Outcome，不从原文修复措辞虚构 gap，也不把 preserve requirement 包装成修复。
-
-## Human Attention
-
-沿用公共定义，只保留最终未决事项；已解决的决定、仅需知悉的风险与可自主处理的暂定依据归对应 Context。
-
-只放置最终仍需要 Human 决定、授权或接受重要风险的事项。普通未知进入 Uncertainty；`[Blocking]` finding 也不会仅因分类自动成为 Human blocker。
-
-Review 不从审查自行展开独立的完整重设计、正式 Change Surface、执行步骤或实际修复；必要解释与对应 evidence-backed gap 的改善方向可以进入结果。不输出工具流水账或自动后续行动。
+结论或证据边界已可靠建立可为 `complete`。如果仍缺完成请求所需的关键检查，已有局部判断为 `partial`，无任何可用判断为 `blocked`。严重发现通常提示「请留意」。确需用户给出标准、材料、权限或风险决定时，才请求介入。涉及改写或显式 Lens 写入时遵循公共披露要求。
