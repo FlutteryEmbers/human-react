@@ -5,7 +5,7 @@
 - 运行协议以 [`.human-react/**`](../.human-react/) 为准；
 - [`task-model.md`](task-model.md) 解释五个 task 的设计理念与边界；
 - [`lens-model.md`](lens-model.md) 解释 Task、App、Lens 的分工与单轮组合；
-- [`memory-model.md`](memory-model.md) 解释写入退役后保留历史记录点名读取的理由；
+- [`memory-model.md`](memory-model.md) 解释单次追加、点名读取及旧写入方式退役的原因。
 - 本地 `sandbox/` 存放历史草案和未采纳的探索，不随仓库分发。
 - design 与运行协议不一致时，应修订 design 以反映当前协议，而不是从 design 推导新的运行行为。
 

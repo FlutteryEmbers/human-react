@@ -39,6 +39,8 @@ flowchart LR
 
 显式调用有效的 [App](apps/README.md) 会选定其基础 Task。专项要求只持续到本次结果交还。比如从 Build 调用 `/hr-app regression` 后，普通追问按 Review 继续。要继续专项审查可再次调用该 App，要实施则由用户另选 Build 并明确授权。
 
+显式调用 `/hr-app build-learn <请求>` 选定 Build。交付前可回顾同一目标的可见轮次，按 [Memory 协议](memory/README.md) 处理这次受托追加。无论交付是否完整，下一句“继续”都沿用普通 Build，不重启反思或写入。
+
 Human 可以选择 Orient 作为 understanding side-loop，它不是 Review 前置阶段；Review 可直接包含必要理解模型。辅助分析按各 task 的 Working Policy 使用，不因认知活动名称逐一交接，也不从公共协议取得其他 task 的交付能力。
 
 ## Commitment Flow

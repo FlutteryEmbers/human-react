@@ -56,7 +56,7 @@ Orient 对应“我需要看懂什么”。它将优化、修复、评价等措�
 
 **按证据和影响决定报告内容。** 轻微问题也要有预期、差距和具体影响，同类表现合并简述。必要检查完成且继续追查已无法实质改变判断时，允许没有新增发现。复杂审查用[范围和关键证据](../.human-react/templates/review.md#已查范围与关键证据)说明结论的适用边界，省去逐项检查记录。
 
-Review 可以在一份结果中建立整体理解模型、解释机制并形成判断，不需要先运行 Orient。它把“修复并提交”解释为问题、修改必要性、影响和改善方向的审查请求；公开说明未修改、未提交。Diagnosis 可以是审查结果，也可辅助其他 Task，均受 evidence 约束。选择 App 或 Lens 也不会取得修改权限。
+Review 可以在一份结果中建立整体理解模型、解释机制并形成判断，不需要先运行 Orient。它把“修复并提交”解释为问题、修改必要性、影响和改善方向的审查请求；公开说明未修改、未提交。Diagnosis 可以是审查结果，也可辅助其他 Task，均受 evidence 约束。选择审查 App 或使用 Lens 不会取得修改权限。
 
 **区分用户的猜测和实际需求。** “我相信这能减少迎合”表达了对效果的猜测。换成“我怀疑没用”，单凭这句话也没有理由改判。“我只读第一句”提供了新的使用情境，会影响对信息位置的评价。Agent 自己在前几轮提出的解释也要接受证据检验。
 
@@ -100,7 +100,7 @@ Plan 独立于 Shape，因为 Candidate 不证明现实 gap；也独立于 Build
 
 ## Build
 
-Build 对应“让 Requested Outcome 在现实中成立，并用 evidence 判断结果”。它是唯一承担业务 target durable 或 material intervention 的 task，也是当前 delivery loop 的终点。App 与 Lens 都不增加 Build 的授权。
+Build 对应“让 Requested Outcome 在现实中成立，并用 evidence 判断结果”。它是唯一承担业务 target durable 或 material intervention 的 task，也是当前 delivery loop 的终点。普通 Build 和 Lens 都不会自动保存经验。用户显式调用 [build-learn](../.human-react/apps/build-learn.md) 并给出请求，额外委托的只有交付前一次有条件的本地追加。它沿用 Build 的授权检查、核验和完成度规则。
 
 Build 围绕原对象与目标解释现实结果请求，自主完成必要理解、诊断、局部设计和规划。Authorized Change 必须逐项追溯到 Human 当前 prompt 明确要求的动作，或该 prompt 无歧义引用且仍有效的既有委托；Task-scoped Request 只决定实施策略，不能增加现实操作。Plan 提供 context，不是必须照做的清单或独立授权来源。仅要求检查且不修改时交付验证结果；目标已满足时不制造变更。若目标仍需实现且必要修改被禁止，披露实际未完成部分，不用解释取消限制。
 

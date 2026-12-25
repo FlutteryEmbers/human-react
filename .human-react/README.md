@@ -28,9 +28,9 @@
 | [`tasks/**`](tasks/) | taxonomy、Prompt Contract 与 task prompts | 五个 task v1 |
 | [`templates/**`](templates/) | 公共和 task-specific chat projection | 五个 projection v1 |
 | [`loop.md`](loop.md) | Human-controlled macro 与 delivery loops | 设计文档 |
-| [`apps/**`](apps/README.md) | 面向具体问题的单轮组合 | 四个 Review App |
-| [`lenses/**`](lenses/README.md) | 可复用的工作方法及证据要求 | 五个 Lens |
-| [`memory/**`](memory/README.md) | 用户点名的历史项目经验 | 只读 |
+| [`apps/**`](apps/README.md) | 面向具体问题的单轮组合 | 四个 Review App、一个 Build App |
+| [`lenses/**`](lenses/README.md) | 可复用的工作方法及证据要求 | 六个 Lens |
+| [`memory/**`](memory/README.md) | 项目经验样本和旧记录 | 本次受托追加、点名读取 |
 
 ## Runtime Composition
 
@@ -46,11 +46,11 @@ tasks/<task>.md
 
 普通 Task 可直接工作。仅当用户点名使用某个 Lens，才另读 [Lens 索引](lenses/README.md)、相应方法及其必要依赖。方法不改变 Task 的结果类型和权限。
 
-要做专项审查，可显式选择 [App](apps/README.md)。例如选择 `regression` 时，读取 App 索引、对应定义、Core、Review 的三文件组合和 App 声明的适用方法。下一次自然追问按普通 Review 处理。Copilot 入口和手动组合使用相同的协议。
+显式选择 [App](apps/README.md) 时，读取索引、所选定义、Core、匹配的 Task 三文件组合和适用的 Lens。`regression` 等审查 App 使用 Review。`build-learn` 使用 Build、`reflection` 和 Memory 协议。下一次自然追问沿用基础 Task，结束专项方法与追加委托。Copilot 入口和手动组合遵循相同协议。
 
 ## Project Context Layer
 
-[Memory](memory/README.md) 保留历史记录的点名读取。只加载用户指定用于当前工作的文件，核对适用边界，不自动检索或写入。Task、App 和 Lens 都不能从历史内容取得操作权限。
+[Memory](memory/README.md) 一期只在用户显式调用 `build-learn` 并给出请求时按条件追加。所有组合默认都不读样本。只读用户明确指定用于本轮的记录，核对其适用边界，不从历史内容取得权限。
 
 ## Documentation Ownership
 
@@ -60,7 +60,7 @@ tasks/<task>.md
 - task 关系归 [`loop.md`](loop.md)；
 - App 的选择、组合和交付条件归 [`apps/`](apps/README.md)；
 - Lens 的适用范围、方法和证据边界归 [`lenses/`](lenses/README.md)；
-- 历史记录读取规则归 [`memory/README.md`](memory/README.md)。
+- 批次格式、追加与读取规则归 [`memory/README.md`](memory/README.md)。
 
 源仓库的 `design/` 另存设计理由，部署时无需复制。
 
