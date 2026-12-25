@@ -1,6 +1,6 @@
 ---
 name: hr-review
-description: 用户显式调用 /hr-review 时，使用 Human ReAct review task 基于证据评价现状、差距与原因。
+description: 用户显式调用 /hr-review 时，使用 Human ReAct review task 独立判断观点成立的条件，或审查现状、差距、原因和适用性。
 user-invocable: true
 disable-model-invocation: true
 ---

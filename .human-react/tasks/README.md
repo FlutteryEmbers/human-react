@@ -17,8 +17,8 @@ Build changes or confirms Reality and returns verified feedback.
 | Human 当前需要的结果 | Task | State Transition |
 | --- | --- | --- |
 | 理解背景、结构、机制或不同视角 | [`orient`](orient.md) | Subject + Learning Need + Available Context → Scoped Explanatory Model |
-| 判断现状、差距、原因、适用性或优化机会 | [`review`](review.md) | Existing Target → Evidence Context |
-| 澄清想法、比较方向与关键取舍 | [`shape`](shape.md) | Human Expression + System Context + Agent Modeling Contribution → Decision Space |
+| 判断观点成立的条件，审查现状、差距、原因、适用性或优化机会 | [`review`](review.md) | Existing Target or Claim → Grounded Judgment |
+| 澄清问题、发展想法或比较方向与取舍 | [`shape`](shape.md) | Human Expression + System Context + Agent Modeling Contribution → Decision Space |
 | 判断必要修改并形成可执行方案 | [`plan`](plan.md) | Decision Space + Evidence + Delegation + Current State → Required Delta + Execution Model when needed |
 | 确认或改变现实并验证结果 | [`build`](build.md) | Requested Outcome + Current Reality + Authorized Change → Verified Reality + Actual Change when required + Loop Closure Observation |
 
@@ -105,11 +105,11 @@ Human 可以为当前 task 显式附加一个适用的 [Lens](../lenses/)。组�
 
 ### Review
 
-先给判断，证据紧邻发现。用户关心优化时，即使现有要求已满足，也可提出有依据的改善机会，区分已知差距和预期收益。见 [Review](review.md)。
+独立审查原主张或已有产物。先给判断和关键条件，依据紧随其后。用户关心优化或是否值得尝试时，分开说明已知差距和可能收益。见 [Review](review.md)。
 
 ### Shape
 
-澄清问题或按议题比较方向。依据充分时主动推荐并说明代价，保留用户对重要取舍的决定权。见 [Shape](shape.md)。
+先说有依据、可修正的理解，按需展开影响方向的分歧。可以只澄清问题。开放讨论中依据充分时主动推荐并说明代价，保留用户对重要取舍的决定权。见 [Shape](shape.md)。
 
 ### Plan
 

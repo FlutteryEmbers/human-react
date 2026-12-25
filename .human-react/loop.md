@@ -10,7 +10,7 @@ Task 行为见 [Tasks](tasks/)，共享边界见 [Core](core.md)，本文件只�
 flowchart LR
     H["Human<br/>维持目标、context 与权限"]
     O["Orient<br/>Scoped Explanatory Model"]
-    R["Review<br/>Evidence Context"]
+    R["Review<br/>Grounded Judgment"]
     S["Shape<br/>Decision Space"]
     P["Plan<br/>Required Delta / Execution Model"]
     B["Build<br/>Verified Reality"]
@@ -117,7 +117,9 @@ Plan baseline
 
 ### Review
 
-新证据可以修正发现和归因。多项发现按影响排序，保留原编号，新项追加编号。用户关注优化时，分开呈现有证据的问题与可能的改善机会，未验证的收益仍标明依据边界。
+同一会话中，用户只说“继续”时，沿仍有依据的主要线索查到能判断或明确受限之处。用户指定方向时优先核对该方向。续轮沿用原有范围与权限，调查线索不自动成为修改清单。
+
+优先说明新增、修正或排除的发现，简短保留影响整体判断的重要未决事项。区分系统变化、目标差距和证据带来的改判。多项发现按影响排序，保留原编号，新项追加编号。用户关注优化时，分开呈现有证据的问题与可能的改善机会，未验证的收益仍标明依据边界。见 [Review 续轮示例](templates/review.md#后续调查与多轮变化)。
 
 ### Shape
 

@@ -1,6 +1,6 @@
 ---
 name: hr-shape
-description: 用户显式调用 /hr-shape 时，使用 Human ReAct shape task 构造和比较尚未承诺的候选方向。
+description: 用户显式调用 /hr-shape 时，使用 Human ReAct shape task 澄清问题、发展初步想法或比较候选方向与取舍。
 user-invocable: true
 disable-model-invocation: true
 ---

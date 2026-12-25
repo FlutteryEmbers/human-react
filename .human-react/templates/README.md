@@ -8,8 +8,8 @@
 | --- | --- |
 | [公共规则](common.md) | 首句、介入提示、完成度和必要披露 |
 | [Orient](orient.md) | 解释、依据与适用边界 |
-| [Review](review.md) | 判断、证据、问题与可选优化 |
-| [Shape](shape.md) | 议题、候选关系、推荐和用户决定 |
+| [Review](review.md) | 判断与关键条件、证据、问题与可选优化 |
+| [Shape](shape.md) | 问题理解与修正、候选关系、推荐和用户决定 |
 | [Plan](plan.md) | 修改必要性、当前范围与验收 |
 | [Build](build.md) | 实际结果、验证范围与剩余问题 |
 
