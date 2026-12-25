@@ -15,7 +15,7 @@
 7. Agent 默认有界协调 context 冲突，material reconciliation 对 Human 可见；
 8. Plan 不穷举完整 Effect Surface，Build 不因 patch 小或位于 Allowed Scope 就推断扩张安全；
 9. 新目标、显著 scope expansion、新权限、重要风险或未授权 external effect 要求 Handback；
-10. Task Closure 不生成必填 Reflection、未声明的持久化或自动下一步；只有 Human 显式选择 effectful Lens 才执行其 declared sidecar；
+10. 交付结果不会触发持久化或下一轮操作。App 只在本次调用中补充所选 Task 的要求；
 11. Build 以 verified reality 结束当前 delivery loop，只有 Human 能开启下一 loop。
 
 详细定义见 [Core](core.md)。
@@ -28,8 +28,9 @@
 | [`tasks/**`](tasks/) | taxonomy、Prompt Contract 与 task prompts | 五个 task v1 |
 | [`templates/**`](templates/) | 公共和 task-specific chat projection | 五个 projection v1 |
 | [`loop.md`](loop.md) | Human-controlled macro 与 delivery loops | 设计文档 |
-| [`memory/**`](memory/) | 手动加载的 episode-based project context | Memory Capture v1 |
-| [`lenses/**`](lenses/) | Human 显式选择的 runtime modifier 与 declared sidecar | manual composition v1 |
+| [`apps/**`](apps/README.md) | 面向具体问题的单轮组合 | 四个 Review App |
+| [`lenses/**`](lenses/README.md) | 可复用的工作方法及证据要求 | 五个 Lens |
+| [`memory/**`](memory/README.md) | 用户点名的历史项目经验 | 只读 |
 
 ## Runtime Composition
 
@@ -43,22 +44,13 @@ tasks/<task>.md
 
 `core.md` 是共享语义 owner，但不是没有 loader 的 harness 必须额外注入的文件；每个 task prompt 已保留 task 内请求解释、改写披露、完成度和权限边界的简短规则，三文件组合可以独立使用。
 
-Human 可以在当前委托中手动附加适用 Lens：
+普通 Task 可直接工作。仅当用户点名使用某个 Lens，才另读 [Lens 索引](lenses/README.md)、相应方法及其必要依赖。方法不改变 Task 的结果类型和权限。
 
-```text
-Task Contract
-+ Human-selected Lens
-+ resolved direct dependencies
-→ specialized micro ReAct
-```
-
-普通 Lens 不改变所选 task 的主要责任、请求解释规则或 projection。带 `effects` 的 Lens 由 Human 显式选择后，只执行 metadata 声明的 protocol-owned sidecar，并通过现有 `Context` 投影 receipt。`tasks/*.md` 不分别导入 Lens；没有显式 Lens 时，上述基础组合、输出和工具自治原样运行。
+要做专项审查，可显式选择 [App](apps/README.md)。例如选择 `regression` 时，读取 App 索引、对应定义、Core、Review 的三文件组合和 App 声明的适用方法。下一次自然追问按普通 Review 处理。Copilot 入口和手动组合使用相同的协议。
 
 ## Project Context Layer
 
-Memory 只在 Human 点名具体 capture 文件时手动进入当前 task。显式选择 [`memory-capture`](lenses/memory-capture.md) Lens 会为本轮创建一个 episode 文档；此前的 capture 只读，不自动 recall、合并、总结、更新或加载。
-
-当前没有自动 loader、resolver、installer、registry、schema validator、Tool provisioning、Memory index 或 consolidation。Memory、recommendation、scope match 和 capability availability 都不能替 Human 选择 Lens；只有显式选择 effectful Lens，才授权其 metadata 声明的固定 sidecar。具体规范见 [Memory](memory/README.md) 和 [Lenses](lenses/README.md)。
+[Memory](memory/README.md) 保留历史记录的点名读取。只加载用户指定用于当前工作的文件，核对适用边界，不自动检索或写入。Task、App 和 Lens 都不能从历史内容取得操作权限。
 
 ## Documentation Ownership
 
@@ -66,8 +58,10 @@ Memory 只在 Human 点名具体 capture 文件时手动进入当前 task。显�
 - task taxonomy 和 Prompt Contract 归 [`tasks/README.md`](tasks/README.md)，具体行为归对应 task 文件；
 - 公共输出归 [`templates/common.md`](templates/common.md)，task-specific 输出归对应 template；
 - task 关系归 [`loop.md`](loop.md)；
-- Lens contract、索引与正式 Lens 归 [`lenses/**`](lenses/)；
-- Memory load、capture 与治理归 [`memory/README.md`](memory/README.md)；
-- 非运行时设计理由归 [`../design/`](../design/)。
+- App 的选择、组合和交付条件归 [`apps/`](apps/README.md)；
+- Lens 的适用范围、方法和证据边界归 [`lenses/`](lenses/README.md)；
+- 历史记录读取规则归 [`memory/README.md`](memory/README.md)。
+
+源仓库的 `design/` 另存设计理由，部署时无需复制。
 
 其他文档只提供摘要或 task-local 操作化表达，不建立平行协议。

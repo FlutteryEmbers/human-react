@@ -93,9 +93,9 @@ Working Policy 是 task-specific 行为的唯一详细定义。Boundaries、Hand
 - [Compatibility by Exception](../core.md#compatibility-by-exception)；
 - [Task Closure and Handback](../core.md#task-closure-and-handback)。
 
-## Optional Lens Composition
+## 可选组合
 
-Human 可以为当前 task 显式附加一个适用的 [Lens](../lenses/)。组合遵循 `Task Contract + Human-selected Lens + resolved direct dependencies → specialized micro ReAct`：普通 Lens 只补充关注角度、证据期待或项目坐标系；带 `effects` 的 Lens 由 Human 显式选择后，只获得 metadata 声明的 protocol-owned sidecar authorization。结果仍按当前 task 的 template 投影，Lens 不增加 task scope、Status 或路由。未显式提供 Lens 时，五个 task 的行为、输出和工具自治保持不变。
+五个 Task 均可独立使用。只有用户明确点名使用，或用户调用的 [App](../apps/README.md) 声明并满足相应条件时，才组合适用的 [Lens](../lenses/README.md)。方法提供调查角度和证据要求，不增加权限、输出模板或新的 Task。App 的专项约束只用于本次答复，普通追问沿用其基础 Task。
 
 ## Task Index
 

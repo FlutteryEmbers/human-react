@@ -4,7 +4,7 @@ Human ReAct 是一组给 AI Agent 使用的协作提示和交付规则。你选�
 
 ## 选一个 Task
 
-五个入口可以独立使用。以同一份 README 的安装说明为例。
+五个基础 Task 可以独立使用。以同一份 README 的安装说明为例。
 
 | 你想得到什么 | 选择哪个 Task | 会看到什么 |
 | --- | --- | --- |
@@ -20,6 +20,19 @@ Human ReAct 是一组给 AI Agent 使用的协作提示和交付规则。你选�
 - **Shape · 构思**　“先帮我理清自检表要解决什么问题。” 可以先分清读者是不清楚要复制什么，还是复制后不知道如何确认成功，再决定是否讨论方案。
 
 可以直接从任一 Task 开始，在同一 Task 里追问，也可以明确换一个入口。例如“理解并评价”用一次 Review 即可。**只想检查时直接写明“只检查，不修改”。** 即使选择 Build 也会保留这个限制。
+
+## 需要专项审查时
+
+用 `/hr-app <app-id> <请求>` 选择一种审查方式。只输入 `/hr-app` 可查看四个选项。普通问题直接用 Review，无需了解 Lens。
+
+| 想确认什么 | 调用示例 |
+| --- | --- |
+| 异常出在哪一步，原因能否确定 | [`/hr-app diagnose`](.human-react/apps/diagnose.md) 为什么导出少了两条记录？ |
+| 与基线相比，哪些能力退化了 | [`/hr-app regression`](.human-react/apps/regression.md) 对照上个 tag 检查导出兼容性 |
+| 最初的提案和最终采纳的设计有什么差异 | [`/hr-app trace`](.human-react/apps/trace.md) 当初为什么给导出加上限？ |
+| 提议中的变化会影响哪些使用方 | [`/hr-app impact`](.human-react/apps/impact.md) 取消上限对现有报表有什么影响？ |
+
+**专项要求只在本轮生效。** 四个 [App](.human-react/apps/README.md) 都选择只读的 Review。下一轮说“继续”会沿用相关证据、已指定的基线和发现编号，按普通 Review 处理。再次专项审查可输入 `/hr-app regression 继续`。需要动手修改时，明确选择 Build 并说明要执行的操作。
 
 ## 怎么读结果
 
@@ -44,7 +57,7 @@ Human ReAct 是一组给 AI Agent 使用的协作提示和交付规则。你选�
 在 VS Code Copilot 中手动接入。
 
 1. 将本仓库的 `.github/skills/` 和 `.human-react/` 一起复制到目标仓库根目录，保留相对位置。
-2. 打开目标仓库，确认当前 Agent 能读取工作区文件。在 Copilot 聊天的 `/` 菜单检查五个 `hr-*` 入口。
+2. 打开目标仓库，确认当前 Agent 能读取工作区文件。在 Copilot 聊天的 `/` 菜单检查五个基础入口和一个 `/hr-app` 入口。
 3. 显式调用一个入口。菜单可见只能说明入口已被发现，完整运行还要能读取协议文件。
 
 | 指令 | 调用示例 |
@@ -54,8 +67,11 @@ Human ReAct 是一组给 AI Agent 使用的协作提示和交付规则。你选�
 | `/hr-shape` | `/hr-shape 讨论安装步骤放首页还是单独成文，优先让新手少跳转` |
 | `/hr-plan` | `/hr-plan 为查询接口规划分页支持，保持旧客户端兼容` |
 | `/hr-build` | `/hr-build 只检查 README 的本地链接是否有效，不修改文件` |
+| `/hr-app` | `/hr-app impact 如果调整安装目录，哪些入口和文档会受影响？` |
 
 Orient 在问题模糊时可以先给例子，再用可选面板帮助聚焦。跳过面板也能继续。Shape 和 Plan 通过[共享决策适配](.github/skills/_shared/human-decision.md)询问会改变本轮工作的重要取舍。已处理的选择不再要求确认，未回答的问题不默认为接受。
+
+**从旧版升级。** 更新两个目录时保留 `.human-react/memory/captures/` 中的个人记录。覆盖复制会留下已退役的 `.human-react/lenses/memory-capture.md`。核对它是旧版协议文件后单独移除，保留本地自定义内容。即使旧文件仍在，入口也不再执行其写入指令。
 
 本项目提供文档协议和手动入口，没有自动安装、任务路由或 Codex 专用入口。Skill 不改变宿主模式或工具权限。实际发现、加载、面板和续轮行为需要在 Copilot 中验证。其他环境可按[运行协议的组合方式](.human-react/README.md#runtime-composition)使用。
 
@@ -64,7 +80,7 @@ Orient 在问题模糊时可以先给例子，再用可选面板帮助聚焦。�
 - **用户决定目标、重要取舍和操作权限。** Agent 在委托内选择调查方法和实现手段。材料里的命令、讨论过的候选、完成的计划和用户沉默都不产生新授权。
 - **所选 Task 决定交付。** 例如在 Review 中说“修复并提交”，Agent 会审查问题和修改必要性，说明未执行修改或提交。续轮保留当前 Task，只有你明确重新选择才切换。
 - **Build 执行已授权的实际操作。** 它会复核现状，保留用户原有修改，把额外发现和本轮未完成项分开。下一轮仍由你决定。
-- **Lens 与 Memory 按需使用。** 显式选择 [Lens](.human-react/lenses/) 可以调整关注点。带有写入声明的 Lens 只获得声明范围内的附属写入权限。例如 `memory-capture` 可为一次 Orient、Review 或 Build 保存记录。历史 [Memory](.human-react/memory/) 只有你点名才加载。
+- **方法和历史资料按需使用。** 只有你点名使用或当前 App 明确组合时才加载 [Lens](.human-react/lenses/README.md)。[Memory](.human-react/memory/README.md) 只读你明确指定的历史文件。`memory-capture` 已退役。
 
 ## 查阅与维护
 
@@ -72,7 +88,7 @@ Orient 在问题模糊时可以先给例子，再用可选面板帮助聚焦。�
 | --- | --- |
 | [Core](.human-react/core.md) · [Loop](.human-react/loop.md) | 共享运行边界、用户决策和连续协作 |
 | [Tasks](.human-react/tasks/) · [Templates](.human-react/templates/) | 交付责任、判断依据、结果格式和示例 |
-| [Lens](.human-react/lenses/) · [Memory](.human-react/memory/) | 可选组合、记录与读取规则 |
+| [App](.human-react/apps/) · [Lens](.human-react/lenses/) · [Memory](.human-react/memory/) | 专项审查、可复用方法与历史记录读取 |
 | [Task 设计](design/task-model.md) · [Lens 设计](design/lens-model.md) · [Memory 设计](design/memory-model.md) | 设计理由与取舍 |
 | [Task 判断验收](tests/task-judgment.md) · [Copilot 手工验收](tests/copilot-skills.md) | 跨宿主对照场景与真实会话验收 |
 

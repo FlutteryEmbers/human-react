@@ -1,55 +1,25 @@
 ---
 id: poc
-type: posture
-activation: explicit-only
-applies_to:
-  - review
-  - shape
-  - plan
-  - build
+applies_to: [review, shape, plan, build]
 ---
 
-# Proof Of Concept
+# PoC 交付取舍
 
-## Purpose
+仅适用于用户明确选择验证概念，且已经给出可核对的演示目标、受控输入和成功条件的情形。工期短或实现简单不能单独确立 PoC 标准。
 
-以 Human 明确选择的 PoC posture 和 Demo Contract 收敛当前 task，只要求最小可信 happy path，同时保留核心路径 correctness、可验证性和明确的升级边界。
+## 方法
 
-## Use When
+围绕演示目标（Demo Contract）区分本轮必需行为、受控条件下允许的简化、明确延期的工作和需要重新评估的条件。
 
-Human 在 Review、Shape、Plan 或 Build 中显式选择本 Lens，且当前 prompt 或已确认 context 提供了可判断的 Demo Contract 时使用。PoC 表示交付姿态，不表示可以忽略 task contract、真实风险或核心行为正确性。
+- Review 按演示目标判断适用性，不将未要求的生产能力计为缺陷。
+- Shape 比较能验证关键假设的最小可行路径及其取舍。
+- Plan 仅纳入完成演示所需的修改和验证，保留已有兼容义务。
+- Build 在委托内实现并验证必要行为，区分完成演示与满足生产要求。
 
-## Attention
+## 证据
 
-- `required-now`：Demo Contract 成立不可缺少的行为；
-- `allowed simplifications`：当前受控条件下可以接受的简化；
-- `explicitly deferred`：本轮不要求、且不妨碍 Demo Contract 的工作；
-- `upgrade triggers`：一旦出现就必须重新评估 PoC 边界的现实条件。
+演示的成功条件必须可观察，每项简化都要说明依赖的受控条件。保留核心路径的正确性、验证依据和真实风险。
 
-在不同 task 中：
+## 局限
 
-- Review 按明确 Demo Contract 判断 fitness，不以未要求的 production completeness 制造 gap；
-- Shape 收敛 smallest credible happy path 和 allowed simplifications；
-- Plan 避免推测性抽象、兼容层和未触发的扩展点，只纳入关闭 required-now delta 必需的修改；
-- Build 实施并验证 required-now behavior；Lens 本身不产生 Build authorization。
-
-## Evidence Expectations
-
-- Demo Contract、受控输入和成功条件必须能够被观察或验证；
-- 每个 simplification 都有当前成立的边界，而不是把未知当作安全；
-- 核心 happy path 的 correctness 不因 PoC posture 降级；
-- uncontrolled input、真实 external consumer、持久化兼容义务、安全边界或其他 upgrade trigger 必须可见。
-
-## Fallback
-
-Demo Contract 不完整但仍可形成有用结果时，只采用 prompt 已明确支持的 working basis，并标记影响判断的未知；缺口会实质改变 required-now、风险或验收时，按当前 task Handback。发现 upgrade trigger 时停止依赖相应 simplification，暴露需要 Human 决定的新边界，不自动切换为其他 posture。
-
-## Stop Conditions
-
-- 当前 task 已围绕 Demo Contract 形成其应有结果；
-- 继续工作只会增加未触发的 production hardening、扩展点或兼容层；
-- 现实条件越出受控 PoC 边界，或继续需要新的 scope、权限、风险接受或外部效果授权。
-
-## Boundaries
-
-本 Lens 不把“原型”变成低质量豁免，不隐藏已知风险，不推断未来消费者，也不激活 production 或 migration Lens。它不改变当前 task 的输出、Status、Handback 或权限；尤其不会把 Plan、Demo Contract 或文件存在解释为 Build authorization。
+目标不清时只采用已确认的约束。遇到非受控输入、真实外部使用方、持久化兼容或安全边界时，停止依赖受影响的简化。需要用户决定的取舍就近说明，不能自行降低验收标准或扩大交付范围。

@@ -37,6 +37,8 @@ flowchart LR
 跨 task 多轮：Human 明确重新选择 task，Agent 按新选择处理后续请求
 ```
 
+显式调用有效的 [App](apps/README.md) 会选定其基础 Task。专项要求只持续到本次结果交还。比如从 Build 调用 `/hr-app regression` 后，普通追问按 Review 继续。要继续专项审查可再次调用该 App，要实施则由用户另选 Build 并明确授权。
+
 Human 可以选择 Orient 作为 understanding side-loop，它不是 Review 前置阶段；Review 可直接包含必要理解模型。辅助分析按各 task 的 Working Policy 使用，不因认知活动名称逐一交接，也不从公共协议取得其他 task 的交付能力。
 
 ## Commitment Flow
@@ -153,7 +155,7 @@ Action：Human 委托一个 task；Agent 在边界内运行 micro ReAct
 Handback：结果和 material boundary 返回 Human
 ```
 
-这里的 Action 不一定修改现实：Orient 改变理解，Review 改变判断 context，Shape 改变 Decision Space，Plan 改变 Execution Model，只有 Build 可以对业务 target 实施 durable 或 material intervention。Human 显式选择 effectful Lens 时产生的固定 protocol sidecar 不改变这一 task 分工。
+这里的 Action 不一定修改现实：Orient 改变理解，Review 改变判断 context，Shape 改变 Decision Space，Plan 改变 Execution Model，只有 Build 可以对业务 target 实施 durable 或 material intervention。
 
 ## Invariants
 

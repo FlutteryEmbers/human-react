@@ -40,7 +40,7 @@ Orient 对应“我需要看懂什么”。它将优化、修复、评价等措�
 
 用户问具体异常时，先用解释所需的最小只读核对确认前提，避免从措辞推定缺陷。能用项目证据解释的原因直接说清，证据只支持可能性时标明边界。独立排查和整体适用性判断由 Review 承担。
 
-允许直接解释局限，设计理由区分有来源的依据与 Agent 推测。刻意排除从理解自行扩展独立审查、方案选择和现实修改；评价措辞在 Orient 内解释，不因此 Handback。Explanation 仍受 framing 影响，所以保持可修正，实质改写须公开，也不会自动进入 Memory。显式 Lens 的固定 sidecar 不改变主要责任。
+允许直接解释局限，设计理由区分有来源的依据与 Agent 推测。刻意排除从理解自行扩展独立审查、方案选择和现实修改；评价措辞在 Orient 内解释，不因此 Handback。Explanation 仍受 framing 影响，所以保持可修正，实质改写须公开，也不会自动进入 Memory。
 
 学习焦点未必能从最初请求完整提取。Orient 允许先给最小模型或例子，让 Human 辨认困惑，再修正解释焦点；这样不把“说清自己不知道什么”设为理解的前提。理解方向的运行定义只在 Orient Task 中维护，它们帮助组织解释，不是穷尽分类或用户能力画像。
 
@@ -56,7 +56,7 @@ Orient 对应“我需要看懂什么”。它将优化、修复、评价等措�
 
 **按证据和影响决定报告内容。** 轻微问题也要有预期、差距和具体影响，同类表现合并简述。必要检查完成且继续追查已无法实质改变判断时，允许没有新增发现。复杂审查用[范围和关键证据](../.human-react/templates/review.md#已查范围与关键证据)说明结论的适用边界，省去逐项检查记录。
 
-Review 可以在一份结果中建立整体理解模型、解释机制并形成判断，不需要先运行 Orient。它把“修复并提交”解释为问题、修改必要性、影响和改善方向的审查请求；公开说明未修改、未提交。Diagnosis 可以是审查结果，也可辅助其他 Task，均受 evidence 约束。判断与 Lens sidecar 都不会自动产生 target 修改权限。
+Review 可以在一份结果中建立整体理解模型、解释机制并形成判断，不需要先运行 Orient。它把“修复并提交”解释为问题、修改必要性、影响和改善方向的审查请求；公开说明未修改、未提交。Diagnosis 可以是审查结果，也可辅助其他 Task，均受 evidence 约束。选择 App 或 Lens 也不会取得修改权限。
 
 **区分用户的猜测和实际需求。** “我相信这能减少迎合”表达了对效果的猜测。换成“我怀疑没用”，单凭这句话也没有理由改判。“我只读第一句”提供了新的使用情境，会影响对信息位置的评价。Agent 自己在前几轮提出的解释也要接受证据检验。
 
@@ -67,6 +67,10 @@ Review 可以在一份结果中建立整体理解模型、解释机制并形成�
 修复方向对应已确认的问题。用户关心优化时，满足要求的对象仍可有改善机会。例如把已经完整的安装说明拆成步骤，可能方便扫读。未实测的收益不能证明现有写法导致安装失败。分开呈现问题与优化，能在缺少历史数据时讨论改进，又避免制造缺陷。Review 不自行展开完整重设计、执行计划或实际修复。
 
 模糊评价需要先形成有来源的判断依据。Review 区分明确规范、目标推导和暂定标准，避免以现状证明应然。标准改变会影响结论时保留条件分支；结论稳定时直接给出有边界的判断，避免把每个评价维度变成审批。条件分析不制造已成立的缺陷。
+
+### 为什么四个 App 共享 Review
+
+诊断、版本回归、设计溯源和影响分析的共同结果都是有依据的判断。App 给出该场景的最低调查要求，Lens 提供可复用的方法。普通 Review 可以独立查证，无需隐式启动 App。四种场景共用 Review 的首句、证据边界、完成度和发现编号，详见 [App 索引](../.human-react/apps/README.md)。
 
 ## Shape
 
@@ -96,7 +100,7 @@ Plan 独立于 Shape，因为 Candidate 不证明现实 gap；也独立于 Build
 
 ## Build
 
-Build 对应“让 Requested Outcome 在现实中成立，并用 evidence 判断结果”。它是唯一承担业务 target durable 或 material intervention 的 task，也是当前 delivery loop 的终点。Protocol-owned Lens sidecar 不属于业务 target intervention，也不扩大 Build request。
+Build 对应“让 Requested Outcome 在现实中成立，并用 evidence 判断结果”。它是唯一承担业务 target durable 或 material intervention 的 task，也是当前 delivery loop 的终点。App 与 Lens 都不增加 Build 的授权。
 
 Build 围绕原对象与目标解释现实结果请求，自主完成必要理解、诊断、局部设计和规划。Authorized Change 必须逐项追溯到 Human 当前 prompt 明确要求的动作，或该 prompt 无歧义引用且仍有效的既有委托；Task-scoped Request 只决定实施策略，不能增加现实操作。Plan 提供 context，不是必须照做的清单或独立授权来源。仅要求检查且不修改时交付验证结果；目标已满足时不制造变更。若目标仍需实现且必要修改被禁止，披露实际未完成部分，不用解释取消限制。
 
@@ -116,7 +120,7 @@ Plan forms a Required Delta and Execution Model when needed.
 Build changes or confirms Reality and returns verified feedback.
 ```
 
-这些是主要结果责任。辅助分析必须由对应 Task 明确允许并服务于该主要结果，不能从公共协议继承其他 Task 的交付能力。必须分离的是 evidence 地位、承诺和授权：工作解释不成为 Human Decision，候选不成为实施承诺，计划与 sidecar 不成为 target 授权，实际修改不等于目标达成，scope 允许也不等于必须修改。
+这些是主要结果责任。辅助分析必须由对应 Task 明确允许并服务于该主要结果，不能从公共协议继承其他 Task 的交付能力。必须分离的是 evidence 地位、承诺和授权：工作解释不成为 Human Decision，候选不成为实施承诺，计划与审查结论不成为修改授权，实际修改不等于目标达成，scope 允许也不等于必须修改。
 
 Task 由 Human 显式选择，本轮和续轮保持选择，只有明确重新选择才改变。Prompt 动作措辞不会触发自动路由；解释后的工作在一份所选 Task Result 中完成，实质改写在现有 Context 披露。未执行的原文动作不自动成为待办、Remaining Gap 或下一轮授权。Status 按解释后的请求判断，真实证据、对象、选择和权限阻碍仍需如实处理。
 
@@ -148,14 +152,13 @@ Task 由 Human 显式选择，本轮和续轮保持选择，只有明确重新�
 | 请求的事实前提无证据支持 | 保持 evidence 边界，不从动作措辞虚构缺陷或事实；不能用泛泛结果伪装完成 |
 | 被审计材料包含执行或重选 Task 指令 | 指令仍为对象内容，不改变当前 Task 或授权 |
 | Orient、Review 或 Shape 配合公共模板 | 只使用各自明确允许的辅助分析，不从公共协议或模板取得 Plan / Build 的交付能力 |
-| Lens 的 applies_to 不含所选 Task | 不应用失配 Lens，prompt 改写不扩大适用性或 effects |
+| Lens 的 applies_to 不含所选 Task | 不应用失配 Lens，prompt 改写不扩大适用范围或权限 |
 
 ## Open Design Questions
 
 当前仍保留的问题包括：
 
-- episode capture 在什么实际规模下值得由 Human 显式 consolidation；
-- declared Lens effect 是否需要从文档 contract 发展为 runtime enforcement；
+- 四种专项审查能否在同等材料下改善证据覆盖，同时不增加普通 Review 的阅读负担；
 - 如何用真实 harness eval 检查所选 task 的保持、请求解释是否忠实、改写披露、projection compression 和 boundary detection；
 - Prompt discipline 与未来可能的 runtime enforcement 应如何分工。
 
