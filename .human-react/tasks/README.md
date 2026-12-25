@@ -1,6 +1,6 @@
 # Human ReAct Tasks
 
-五个 Task 按用户本轮想获得的结果划分。选择一个入口就可以开始，续轮沿用选择。任务内的分析方法由 Agent 在委托范围内决定。
+五个 Task 按用户本轮想获得的结果划分。一次显式选择只覆盖本次调用，最终答复交还后结束。任务内的分析方法由 Agent 在委托范围内决定。
 
 共享运行语义见 [`../core.md`](../core.md)，task 之间的关系见 [`../loop.md`](../loop.md)，输出格式见 [`../templates/`](../templates/)。
 
@@ -24,7 +24,7 @@ Build changes or confirms Reality and returns verified feedback.
 
 只在所选 Task 的边界内进行支持交付的辅助分析。用户可以跳过或重复任意 Task。建议、分析和任务选择都不增加操作权限。
 
-以下示例展示所选 Task 如何影响对同一句请求的理解。只有用户可以切换 Task。
+以下示例展示所选 Task 如何影响对同一句请求的理解。每次调用都由用户指定本次所需的 Task 或 App。
 
 | Selected Task + Prompt | Task-scoped Request |
 | --- | --- |
@@ -74,13 +74,13 @@ Working Policy 是 task-specific 行为的唯一详细定义。Boundaries、Hand
 所有 task 都遵循以下最小边界：
 
 - 所选 task 决定意图解释与主要结果责任，prompt 提供对象、关注目标、具体约束和上下文；
-- 保持所选 task，将冲突措辞解释为 task 内请求并直接完成，不因措辞冲突确认、切换或降低状态；
+- 本次调用内保持所选 task，将冲突措辞解释为 task 内请求并直接完成，不因措辞冲突确认、切换或降低状态；
 - 实质改写按公共 Request Interpretation 披露，不冒充 Human Decision 或实际动作；
 - Agent 只进行当前 task 明确允许、且服务于主要结果的局部 micro ReAct，不从公共协议、Task 选择或改写取得额外能力或操作授权；
 - Agent 不改变目标、不显著扩大 scope，也不替 Human 作出重要取舍；
 - material reconciliation 对 Human 可见；
 - 触及目标、scope、权限或重要风险边界时 Handback；
-- task 完成后不自动进入下一 task。
+- 进度、工具回执和交付前的澄清不结束调用。交付后无论完成度如何，普通消息交由宿主处理。
 
 详细共享原则只在 [Human ReAct Core](../core.md) 定义：
 
@@ -95,13 +95,13 @@ Working Policy 是 task-specific 行为的唯一详细定义。Boundaries、Hand
 
 ## 可选组合
 
-五个 Task 均可独立使用。只有用户明确点名使用，或用户调用的 [App](../apps/README.md) 声明并满足相应条件时，才组合适用的 [Lens](../lenses/README.md)。方法提供调查角度和证据要求，不增加权限、输出模板或新的 Task。App 的专项约束只用于本次答复，普通追问沿用其基础 Task。
+五个 Task 均可独立使用。只有用户明确点名使用，或用户调用的 [App](../apps/README.md) 声明并满足相应条件时，才组合适用的 [Lens](../lenses/README.md)。方法提供调查角度和证据要求，不增加权限、输出模板或新的 Task。交付后 App 和基础 Task 同时结束。
 
 ## Task Index
 
 ### Orient
 
-直接解释当前困惑。必要时只读核对与解释有关的事实，焦点模糊时先举例，续轮只补充被追问部分。见 [Orient](orient.md)。
+直接解释当前困惑。必要时只读核对与解释有关的事实，焦点模糊时先举例，再次选择 Orient 时只补充被追问部分。见 [Orient](orient.md)。
 
 ### Review
 
@@ -121,7 +121,7 @@ Working Policy 是 task-specific 行为的唯一详细定义。Boundaries、Hand
 
 ## Selection And Handback
 
-Human 选择 task 表达本轮意图，Agent 不从 prompt 动词重新猜测 task。即使措辞明确冲突，也先保留对象、关注目标和具体约束，将诉求解释为所选 task 可承担的工作并完成，在结果中披露重要改写与处理边界。续轮保持选择，只有 Human 明确重新选择才改变。
+Human 选择 task 表达本轮意图，Agent 不从 prompt 动词重新猜测 task。即使措辞明确冲突，也先保留对象、关注目标和具体约束，将诉求解释为所选 task 可承担的工作并完成，在结果中披露重要改写与处理边界。再次显式选择时可引用可见的事实、限制、决定及未决问题。引用编号或计划不会自行启用协议或授予操作权限。
 
 Task 与措辞冲突不是 Handback 条件；对象无法确定、关键 evidence 缺失、重要选择未决或 task 内必要权限不足时，保留有用且可安全完成的部分并披露真实阻碍。不能借改写取消操作限制、扩大 scope、创造事实或用泛泛输出代替具体问题。
 
