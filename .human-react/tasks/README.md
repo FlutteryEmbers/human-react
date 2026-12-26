@@ -75,7 +75,7 @@ Working Policy 是 task-specific 行为的唯一详细定义。Boundaries、Hand
 
 - 所选 task 决定意图解释与主要结果责任，prompt 提供对象、关注目标、具体约束和上下文；
 - 本次调用内保持所选 task，将冲突措辞解释为 task 内请求并直接完成，不因措辞冲突确认、切换或降低状态；
-- 实质改写按公共 Request Interpretation 披露，不冒充 Human Decision 或实际动作；
+- 实质改写按[公共模板](../templates/common.md#request-interpretation)简述原诉求、实际处理和未执行的动作，不冒充 Human Decision 或实际动作。
 - Agent 只进行当前 task 明确允许、且服务于主要结果的局部 micro ReAct，不从公共协议、Task 选择或改写取得额外能力或操作授权；
 - Agent 不改变目标、不显著扩大 scope，也不替 Human 作出重要取舍；
 - material reconciliation 对 Human 可见；
@@ -117,7 +117,7 @@ Working Policy 是 task-specific 行为的唯一详细定义。Boundaries、Hand
 
 ### Build
 
-在授权内核验或修改，遵守只检查等限制。简单结果合并验证依据，复杂结果独立展示验证。见 [Build](build.md)。
+在授权内核验或修改，遵守只检查等限制。简单且验证充分时合并结果与依据。有验证缺口或结果复杂时单列验证。见 [Build](build.md)。
 
 ## Selection And Handback
 
